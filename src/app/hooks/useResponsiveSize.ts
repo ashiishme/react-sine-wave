@@ -12,6 +12,7 @@ const useResponsiveSize = () => {
   useEffect(() => {
     window.addEventListener('resize', setSizes)
     setSizes()
+    return () => window.removeEventListener('resize', setSizes)
   }, [setSizes])
 
   return { width, height }

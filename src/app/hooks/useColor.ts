@@ -1,7 +1,9 @@
-const useColor = () => {
-  const randomInteger = () => Math.floor(Math.random() * 180)
+import { useCallback } from 'react'
 
-  const generateColor = () => {
+const randomInteger = () => Math.floor(Math.random() * 180)
+
+const useColor = () => {
+  const generateColor = useCallback(() => {
     const red = randomInteger()
     const green = randomInteger()
     const blue = randomInteger()
@@ -15,7 +17,7 @@ const useColor = () => {
       backWave: secondary,
       backgroundColor: bodyBackgroundColor,
     }
-  }
+  }, [])
 
   return {
     generateColor,
